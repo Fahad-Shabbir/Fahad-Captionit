@@ -71,7 +71,6 @@ const TEXT_COLORS = ['#FFFFFF', '#0F0F12', '#FACC15', '#FEF08A', '#FB923C', '#F8
 
 const FONTS = [
   { id: 'Noto Nastaliq Urdu', name: 'Noto Nastaliq', urdu: 'نستعلیق', hint: 'Default crisp Nastaliq' },
-  { id: 'Jameel Noori Nastaleeq', name: 'Jameel Noori', urdu: 'جمیل نوری', hint: 'Classic poetry style' },
   { id: 'Gulzar', name: 'Gulzar', urdu: 'گلزار', hint: 'Stylized display script' },
   { id: 'Amiri', name: 'Amiri (Quran Naskh)', urdu: 'امیری', hint: 'Quranic Naskh with full Tashkeel' },
   { id: 'Noto Sans Arabic', name: 'Modern Sans', urdu: 'جدید بولڈ', hint: 'Punchy reels & social sans' },

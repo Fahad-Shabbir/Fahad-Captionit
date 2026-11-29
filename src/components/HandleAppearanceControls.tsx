@@ -16,7 +16,6 @@ const CREDIT_FONTS: { id: string; name: string }[] = [
   { id: 'DM Sans', name: 'DM Sans' },
   { id: 'JetBrains Mono', name: 'JetBrains Mono' },
   { id: 'Noto Nastaliq Urdu', name: 'Noto Nastaliq' },
-  { id: 'Jameel Noori Nastaleeq', name: 'Jameel Noori' },
   { id: 'Gulzar', name: 'Gulzar' },
   { id: 'Amiri', name: 'Amiri (Arabic)' },
 ];
