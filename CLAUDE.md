@@ -2,7 +2,7 @@
 
 > **Project**: Fahad Captionit, formerly Urdu Caption Studio (package `fahad-captionit`). The desktop app still keeps its data in `%APPDATA%\Urdu Caption Studio` (`app.setPath('userData', …)` in `electron-main.cjs`) so the rename lost nothing; keep `appId` unchanged so new installers upgrade old installs. Logo: `src/components/BrandMark.tsx` + `public/icon.svg` (the PNG/ICO icons are rendered from it).
 > **Theme**: light, dark, and system modes. Use `bg-app`, `bg-panel`, `bg-panel-2`, `text-ink`, and `text-on-accent` from `src/index.css` for theme-aware UI.
-> **Purpose**: Local-first video captioning studio for spoken **Urdu & Punjabi** short-form and long-form clips with **RTL Nastaliq** typography (`Noto Nastaliq Urdu`, `Jameel Noori Nastaleeq`, custom `.ttf`/`.otf`), **5 Hz blinking emojis** during silent gaps, **Retro VHS grading**, manual aspect ratio & framing controls, Roman-to-Urdu/Punjabi transliteration, and a **canvas video exporter** (30fps canvas + audio recorded in the browser, converted to MP4 with ffmpeg).
+> **Purpose**: Local-first video captioning studio for spoken **Urdu & Punjabi** short-form and long-form clips with **RTL Nastaliq** typography (`Noto Nastaliq Urdu`, `Gulzar`, custom `.ttf`/`.otf`), **5 Hz blinking emojis** during silent gaps, **Retro VHS grading**, manual aspect ratio & framing controls, Roman-to-Urdu/Punjabi transliteration, and a **canvas video exporter** (30fps canvas + audio recorded in the browser, converted to MP4 with ffmpeg).
 
 ---
 
