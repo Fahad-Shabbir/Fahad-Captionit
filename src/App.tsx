@@ -313,7 +313,6 @@ export default function App() {
   useEffect(() => {
     const fonts = [
       'Noto Nastaliq Urdu',
-      'Jameel Noori Nastaleeq',
       'Gulzar',
       'Amiri',
       'Noto Sans Arabic',
