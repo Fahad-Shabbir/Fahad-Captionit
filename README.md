@@ -74,27 +74,22 @@ For a release build from the exact version in `package.json`, run `npm run deskt
 - If Whisper captions are unavailable, confirm the active model shows **Downloaded** in **System setup**. The initial setup needs access to the Python package registry and model host.
 - If source installation or installer packaging cannot download a dependency, check access to the npm registry and GitHub release downloads. If port 3000 is busy in browser mode, set `PORT=3001` in `.env` and use that port.
 
-## GitHub handoff
+## Checks and releases
 
-Create an empty **private** repository on GitHub. From this checkout, review and commit the changes, add your repository URL, and push your current branch.
-
-```powershell
-git status --short
-git add -A
-git diff --cached --stat
-git commit -m "Prepare Fahad Captionit for GitHub"
-git remote add origin https://github.com/OWNER/REPOSITORY.git
-git push -u origin HEAD
-```
-
-If a remote already exists, check it with `git remote -v` and use that remote in place of the `git remote add` command. See [GitHub's guide to pushing a local repository](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
-
-The [Checks workflow](.github/workflows/checks.yml) installs from the lockfile, type-checks, runs unit tests, and builds the frontend and backend on Windows. After the workflow reaches the default branch, use **Actions → Checks → Run workflow** to package the selected branch. Download **Fahad-Captionit-Windows** from the run's **Artifacts** section.
+The [Checks workflow](.github/workflows/checks.yml) installs from the lockfile, type-checks, runs unit tests, and builds the frontend and backend on Windows. To package the app, use **Actions → Checks → Run workflow** and select a branch. Download **Fahad-Captionit-Windows** from the run's **Artifacts** section.
 
 For a GitHub Release, tag the commit that produced the installer and attach its versioned executable to the release. Generated builds, real `.env` files, media, and local model downloads are ignored.
 
-### Source and asset terms
+## License and bundled assets
 
-The application repository has no declared open-source license. Confirm the application owner's distribution terms and the rights for bundled assets before making the repository or installer public. In particular, the bundled Jameel Noori Nastaleeq font identifies itself as free of charge, and its redistribution terms have yet to be verified for this copy. Tanzil's translations are provided for non-commercial use. See the [bundled Quran notices](public/quran/README.md) and [Tanzil's translations page](https://tanzil.net/trans/).
+This repository declares no open-source license. Bundled third-party assets keep their own terms:
+
+| Asset | Terms |
+| --- | --- |
+| Quran Arabic text (Tanzil Project) | Creative Commons Attribution 3.0. Verbatim copies only, with credit and a link to [tanzil.net](https://tanzil.net). |
+| Urdu (Jalandhry) and English (Sahih International) translations | [Non-commercial use only](https://tanzil.net/trans/). Other use needs permission from the translator or publisher. |
+| Jameel Noori Nastaleeq font | The file states it is free of charge. A license permitting redistribution has not been confirmed. |
+
+See the [bundled Quran notices](public/quran/README.md) for details.
 
 For implementation details, see the [architecture and maintenance notes](CLAUDE.md).
