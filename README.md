@@ -14,7 +14,7 @@ Fahad Captionit is a local-first video captioning studio for Windows. It can gen
 
 ## Install on Windows
 
-1. Open the repository's **Releases** page, or the `dist-desktop` folder if you built the app locally. Run **Fahad Captionit Setup <version>.exe**.
+1. Open the repository's **Releases** page, or the `dist-desktop` folder if you built the app locally. Run `Fahad Captionit Setup <version>.exe`.
 2. Open **Fahad Captionit** from the Start menu. The installed app includes Electron and runs without Node.js or npm.
 3. For MP4 export and media processing, install FFmpeg, then reopen the app. In PowerShell, run:
 
