@@ -270,22 +270,6 @@ html.dark {
 }
 
 @font-face {
-  font-family: 'Jameel Noori Nastaleeq';
-  src: url('/fonts/JameelNooriNastaleeq.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Jameel Noori';
-  src: url('/fonts/JameelNooriNastaleeq.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Gulzar';
   src: url('/fonts/Gulzar.ttf') format('truetype');
   font-weight: 400 700;
@@ -323,7 +307,7 @@ html.dark {
     --font-display: 'Plus Jakarta Sans', sans-serif;
     --font-sans: 'DM Sans', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+    --font-urdu: 'Noto Nastaliq Urdu', serif;
   }
 
   body {
