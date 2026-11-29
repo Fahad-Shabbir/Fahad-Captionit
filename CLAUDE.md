@@ -12,7 +12,7 @@
 # Install dependencies (uses .npmrc with legacy-peer-deps=true)
 npm ci
 
-# Run full-stack development server (Express + Vite middleware on http://localhost:3000)
+# Development server on http://localhost:3000, needed by `npm run eval`. The product is the desktop app only.
 npm run dev
 
 # Type-check TypeScript (frontend + server)
@@ -48,12 +48,12 @@ npm run eval
 
 ## 2. Tech Stack & Architecture
 
-- **Frontend**: React 19 + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + Lucide Icons + Vite PWA (`vite-plugin-pwa`).
+- **Frontend**: React 19 + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + Lucide Icons + Vite.
 - **Backend (`server.ts`)**: Express 4 + Multer (video/picture/sound/font uploads) + Pexels API (free stock footage, optional key) + `@google/genai` (Gemini 2.5 Flash free-tier audio/video transcription & Roman-to-Urdu/Punjabi transliteration) + local `whisper` CLI fallback (`whisper-ctranslate2` or `whisper`) + `ffmpeg` (MP4 conversion, waveform).
 - **Desktop Packaging**:
-  1. **Electron (`electron-main.cjs` + `electron-builder.json`)**: Starts the bundled `dist-server/server.cjs` on loopback port 47321 every time (`UCS_PORT_FALLBACK=1`: any free port if it is busy), so the page's origin, and with it `localStorage` (timeline layout, snapping), stays the same between launches. With `UCS_DESKTOP=1` the server switches the PWA service worker off (`/registerSW.js` unregisters any old one, `/sw.js` is 404), so an update can never be hidden behind a cached old version. It stores writable user data under Electron's user-data directory (`UCS_USER_DATA_DIR`), and opens a native desktop `BrowserWindow`. The installer ships only `dist/`, `dist-server/` (a self-contained esbuild bundle), `public/`, the Python scripts and `electron-main.cjs`: `node_modules` is excluded in `electron-builder.json` (the server bundle needs only Node built-ins; `vite` is used only by `npm run dev`), and only the `en-US` Electron locale is kept. If the server ever needs a package that esbuild cannot bundle, mark it external and add it back to `files`.
+  1. **Electron (`electron-main.cjs` + `electron-builder.json`)**: Starts the bundled `dist-server/server.cjs` on loopback port 47321 every time (`UCS_PORT_FALLBACK=1`: any free port if it is busy), so the page's origin, and with it `localStorage` (timeline layout, snapping), stays the same between launches. There is no browser version or service worker (don't add one back): `index.html` unregisters any left by older builds, and with `UCS_DESKTOP=1` the server answers `/registerSW.js` with an unregister script and `/sw.js` with 404. It stores writable user data under Electron's user-data directory (`UCS_USER_DATA_DIR`), and opens a native desktop `BrowserWindow`. The installer ships only `dist/`, `dist-server/` (a self-contained esbuild bundle), `public/`, the Python scripts and `electron-main.cjs`: `node_modules` is excluded in `electron-builder.json` (the server bundle needs only Node built-ins; `vite` is used only by `npm run dev`), and only the `en-US` Electron locale is kept. If the server ever needs a package that esbuild cannot bundle, mark it external and add it back to `files`.
   2. **Project files**: Versioned `.ucs.json` backups store edits and references to source media. Restore creates a separate project and lets you relink missing files.
-  3. **PWA (`vite.config.ts`)**: Browser version supports offline service worker caching and browser installation.
+- **Electron 45**: `npm ci` no longer downloads the Electron binary; the first `electron` run does. The synchronous `safeStorage` calls in `server.ts` are deprecated and gone in Electron 46: move to the async ones (which can read already saved keys) before that upgrade.
 
 ---
 
@@ -78,7 +78,7 @@ npm run eval
 ├── electron-builder.json            # Electron Builder config targeting the Windows NSIS installer
 ├── Start-Fahad-Captionit.bat        # Windows 1-click desktop launcher
 ├── Build-Windows-Desktop-EXE.bat    # Windows 1-click .exe builder
-├── vite.config.ts                   # Vite + Tailwind v4 + VitePWA configuration
+├── vite.config.ts                   # Vite + Tailwind v4 configuration
 └── src/
     ├── App.tsx                      # Root studio layout, job state, SSE listener, keyboard shortcuts (Space, Arrows)
     ├── types/studio.ts              # Core data contracts: CaptionsProject, Caption, Word, StyleConfig, OverlayConfig, JobRecord
@@ -106,7 +106,7 @@ npm run eval
     ├── server/
     │   └── asr.ts                   # Pure ASR helpers used by server.ts (phrases, word refinement, cache keys, legacy confidence)
     ├── hooks/
-    │   └── usePWAInstall.ts         # PWA install prompt & offline status hooks
+    │   └── useOnlineStatus.ts       # Online / offline status hook
     └── components/
         ├── BeginnerKit.tsx          # Step bar, export step, first-run tour, help menu
         ├── VideoStageCompositor.tsx # Interactive HTML5 Canvas stage: aspect ratios, Fit/Fill/Stretch, blur bars, zoom/pan, crop, blur areas, caption dragging, 30fps WebM+Audio recorder

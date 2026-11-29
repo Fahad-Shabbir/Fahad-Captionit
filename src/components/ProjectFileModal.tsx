@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Download, FolderUp, X } from 'lucide-react';
-import { useOnlineStatus } from '../hooks/usePWAInstall';
+import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { readProjectFile, writeProjectFile, type MissingProjectMedia, type ProjectFile } from '../utils/projectFile';
 import { repairCaptionLeadCutoffs } from '../utils/urduSegmenter';
 import type { JobRecord } from '../types/studio';

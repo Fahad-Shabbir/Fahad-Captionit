@@ -4042,7 +4042,7 @@ async function startServer() {
   const HOST = process.env.HOST || '127.0.0.1';
   const distPath = process.env.UCS_DIST_DIR || path.resolve(process.cwd(), 'dist');
   // `npm run dev` always uses the live source (Vite), even when an old dist/ build is lying around;
-  // the desktop app (NODE_ENV=production) and `npm start` serve dist/.
+  // the desktop app (NODE_ENV=production) serves dist/.
   const isDev =
     process.env.NODE_ENV === 'development' ||
     (process.env.NODE_ENV !== 'production' && process.env.npm_lifecycle_event === 'dev');

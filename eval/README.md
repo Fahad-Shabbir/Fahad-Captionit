@@ -22,7 +22,8 @@ that starts with silence. Clips and results are not committed (they are in `.git
 
 ## Run it
 
-Start the app first (`npm run dev`), then in another terminal:
+Start the local development server first (`npm run dev`; optional settings go in `.env`, see
+`.env.example`), then in another terminal:
 
 ```bash
 npm run eval

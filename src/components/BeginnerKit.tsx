@@ -17,7 +17,6 @@ import {
   X,
   Trash2,
 } from 'lucide-react';
-import { usePWAInstall } from '../hooks/usePWAInstall';
 import { BATCH_RATIOS, type ExportFps, type ExportQuality } from '../utils/exportPresets';
 
 /* ------------------------------------------------------------------ */
@@ -740,8 +739,6 @@ export const HelpAndMore: React.FC<{
 }> = ({ onTour, onOpenProjectFile, onImportSubtitles, onOpenShortcuts, onOpenApiSettings, onOpenSystemSetup, onDeleteCurrentProject }) => {
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement | null>(null);
-  const { isInstallable, isInstalled, install } = usePWAInstall();
-  const isElectron = /electron/i.test(window.navigator.userAgent);
 
   useEffect(() => {
     if (!open) return;
@@ -798,18 +795,6 @@ export const HelpAndMore: React.FC<{
               <Settings2 className="w-3.5 h-3.5 text-sky-300" />
               System setup
             </button>
-            {!isElectron && isInstallable && !isInstalled && (
-              <button
-                type="button"
-                className={item}
-                onClick={() => {
-                  setOpen(false);
-                  install();
-                }}
-              >
-                Install as a desktop app
-              </button>
-            )}
             <button
               type="button"
               className={item}

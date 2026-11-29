@@ -27,17 +27,17 @@ The local installer is unsigned. Windows may show a SmartScreen prompt. Only run
 
 Use **More → Import subtitles (SRT / VTT)** to bring captions into an open project. Use **More → Import / export project → Save project file** to save an editable `.ucs.json` backup. The backup stores edits and media references. Keep the original media alongside it. **Open project file** restores a separate project and prompts you to relink any missing media.
 
-Desktop projects and settings live in `%APPDATA%\Urdu Caption Studio`. The folder keeps the original app name for compatibility. Browser-mode projects are stored in the checkout's `data/` directory.
+Desktop projects and settings live in `%APPDATA%\Urdu Caption Studio`. The folder keeps the original app name for compatibility.
 
 ## Caption engines and optional services
 
 | Feature | Setup |
 | --- | --- |
 | Offline automatic captions | Install Python and the selected faster-whisper model in **System setup**. |
-| Gemini captions and AI translation | Add your own Gemini API key in **System setup** in the desktop app, or in `.env` for browser development. Gemini captions send clip audio or video to Google. Translation sends caption text. |
+| Gemini captions and AI translation | Add your own Gemini API key in **System setup**. Gemini captions send clip audio or video to Google. Translation sends caption text. |
 | Quran Tilawat and Arabic Dua | Select the corresponding mode in the language picker and configure Gemini. Quran Tilawat uses the bundled Tanzil corpus for verse text and translations. |
 | Exact word timing | Install the optional MMS aligner in **System setup**. It downloads a separate model and local dependencies. |
-| Stock clips and images | Add a Pexels API key in **System setup** or `.env`. |
+| Stock clips and images | Add a Pexels API key in **System setup**. |
 
 ## Run from source
 
@@ -47,10 +47,10 @@ From the repository folder, in PowerShell:
 
 ```powershell
 npm ci
-npm run dev
+npm run desktop
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). To run the desktop window from source, use `npm run desktop` or double-click `Start-Fahad-Captionit.bat`. For optional browser configuration, copy `.env.example` to `.env` and fill in the settings you need. The server listens on loopback by default and is intended for local use.
+This builds the app and opens the desktop window. You can also double-click `Start-Fahad-Captionit.bat`. The first run downloads Electron, so it needs internet access.
 
 ## Verify and build
 
@@ -58,11 +58,11 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000). To run the desktop window f
 | --- | --- |
 | `npm run lint` | Type-checks the frontend and backend. |
 | `npm test` | Runs the unit tests. |
-| `npm run build` | Builds the browser frontend into `dist/`. Run `npm start` afterward to serve it with the API. |
+| `npm run build` | Builds the app's interface into `dist/`. |
 | `npm run build:server` | Bundles the backend into `dist-server/server.cjs` for Electron. |
 | `npm run test:desktop` | Checks first-run setup, project save and restore, and MP4 export through Electron. Requires a Windows desktop session, FFmpeg, and FFprobe. |
 | `npm run eval` | Measures caption accuracy against local reference clips. See the [evaluation guide](eval/README.md). |
-| `npm run clean` | Clears generated frontend, backend, and development PWA bundles. |
+| `npm run clean` | Clears generated frontend and backend bundles. |
 
 On Windows, build the installer with `npm run desktop:exe` or double-click `Build-Windows-Desktop-EXE.bat`. The installer lands in `dist-desktop/`. This command automatically bumps the patch version when needed to produce an upgrade, then removes older installer files after the new build succeeds.
 
@@ -72,7 +72,7 @@ For a release build from the exact version in `package.json`, run `npm run deskt
 
 - If System setup cannot find FFmpeg or Python after installation, reopen the app and check `ffmpeg -version` or `python --version` in a new PowerShell window.
 - If Whisper captions are unavailable, confirm the active model shows **Downloaded** in **System setup**. The initial setup needs access to the Python package registry and model host.
-- If source installation or installer packaging cannot download a dependency, check access to the npm registry and GitHub release downloads. If port 3000 is busy in browser mode, set `PORT=3001` in `.env` and use that port.
+- If source installation or installer packaging cannot download a dependency, check access to the npm registry and GitHub release downloads.
 
 ## Checks and releases
 
