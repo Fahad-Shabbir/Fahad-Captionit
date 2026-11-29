@@ -1,0 +1,43 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Build frontend and backend
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build:server
+      - name: Build Windows installer
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run desktop:package
+      - name: Upload Windows installer
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Fahad-Captionit-Windows
+          path: |
+            dist-desktop/Fahad Captionit Setup *.exe
+            dist-desktop/Fahad Captionit Setup *.exe.blockmap
+          if-no-files-found: error
