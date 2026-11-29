@@ -1,7 +1,7 @@
 {
   "name": "fahad-captionit",
   "private": true,
-  "version": "1.2.35",
+  "version": "1.2.36",
   "description": "Local-first video captioning studio for Urdu and Punjabi with offline transcription, Nastaliq typography, and MP4 export.",
   "author": "Fahad Captionit",
   "main": "electron-main.cjs",
