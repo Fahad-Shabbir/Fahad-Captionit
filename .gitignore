@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production & desktop builds
+dist/
+dist-server/
+dist-desktop/
+dev-dist/
+
+# Local projects, uploaded media, fonts, speech models and Python environments
+/data/
+/runtime/
+/models/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment keys & secrets
+.env
+.env.*
+!.env.example
+*.log
+
+# Windows & system artifacts
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE & Editor caches
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.claude/
+
+# Caption accuracy clips and results (eval/README.md)
+eval/clips/
+eval/results/
