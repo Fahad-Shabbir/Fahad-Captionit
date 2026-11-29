@@ -3764,7 +3764,6 @@ export const VideoStageCompositor: React.FC<VideoStageCompositorProps> = ({
               title="Quick change Urdu font"
             >
               <option value="Noto Nastaliq Urdu">Noto Nastaliq</option>
-              <option value="Jameel Noori Nastaleeq">Jameel Noori</option>
               <option value="Gulzar">Gulzar</option>
               <option value="Amiri">Amiri</option>
               <option value="Noto Sans Arabic">Modern Sans</option>
