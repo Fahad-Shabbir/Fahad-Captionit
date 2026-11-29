@@ -102,3 +102,10 @@ The application's source code is released under the [MIT License](LICENSE). That
 See the [bundled Quran notices](public/quran/README.md) for details.
 
 For implementation details, see the [architecture and maintenance notes](CLAUDE.md).
+
+## Contributors
+
+- [Fahad Shabbir](https://github.com/Fahad-Shabbir), creator and maintainer
+- [Claude](https://claude.com/claude-code) by Anthropic, AI coding assistant that helped build the app
+- [Codex](https://openai.com/codex) by OpenAI, AI coding assistant that helped build the app
+- [Antigravity](https://antigravity.google) by Google, AI coding assistant that helped build the app
