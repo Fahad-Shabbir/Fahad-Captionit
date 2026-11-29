@@ -2,6 +2,16 @@
 
 Fahad Captionit is a local-first video captioning studio for Windows. It can generate timed Urdu and Punjabi captions, edit multiple language tracks, and export videos for Shorts, Reels, TikTok, and YouTube. The editor supports RTL Nastaliq fonts, caption templates, manual framing, and automatic face-based reframing.
 
+## Screenshots
+
+**52 caption templates with Urdu Nastaliq typography**
+
+![Caption templates with Urdu Nastaliq styles](docs/screenshots/Screenshot%202026-11-29%20234500.png)
+
+**Edit caption text and timing**
+
+![Caption editor with Punjabi captions and timeline](docs/screenshots/Screenshot%202026-11-29%20234444.png)
+
 ## Install on Windows
 
 1. Open the repository's **Releases** page, or the `dist-desktop` folder if you built the app locally. Run **Fahad Captionit Setup <version>.exe**.
