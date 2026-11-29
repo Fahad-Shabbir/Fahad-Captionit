@@ -406,7 +406,7 @@ export function wrapTranslation(text: string, measure: (s: string) => number, ma
 
 const RTL_SCRIPT_FONTS = new Set([
   'Noto Nastaliq Urdu',
-  'Jameel Noori Nastaleeq',
+  'Jameel Noori Nastaleeq', // no longer bundled; older projects may still name it
   'Gulzar',
   'Amiri',
   'Noto Sans Arabic',
@@ -427,11 +427,11 @@ export function resolveSubLineFontFamily(explicitFont: string | undefined, isRtl
   const chosen = explicitFont?.trim();
   if (chosen) {
     return isRtl
-      ? `"${chosen}", "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif`
+      ? `"${chosen}", "Noto Nastaliq Urdu", serif`
       : `"${chosen}", "Plus Jakarta Sans", "Segoe UI", "Noto Sans", sans-serif`;
   }
   return isRtl
-    ? '"Jameel Noori Nastaleeq", "Gulzar", "Amiri", "Noto Nastaliq Urdu", serif'
+    ? '"Noto Nastaliq Urdu", "Gulzar", "Amiri", serif'
     : '"Plus Jakarta Sans", "Segoe UI", "Noto Sans", sans-serif';
 }
 
