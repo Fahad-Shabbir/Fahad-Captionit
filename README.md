@@ -98,7 +98,6 @@ The application's source code is released under the [MIT License](LICENSE). That
 | --- | --- |
 | Quran Arabic text (Tanzil Project) | Creative Commons Attribution 3.0. Verbatim copies only, with credit and a link to [tanzil.net](https://tanzil.net). |
 | Urdu (Jalandhry) and English (Sahih International) translations | [Non-commercial use only](https://tanzil.net/trans/). Other use needs permission from the translator or publisher. |
-| Jameel Noori Nastaleeq font | The file states it is free of charge. A license permitting redistribution has not been confirmed. |
 
 See the [bundled Quran notices](public/quran/README.md) for details.
 
