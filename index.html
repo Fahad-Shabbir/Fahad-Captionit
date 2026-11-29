@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" style="background-color: #f3f5f9; color-scheme: light;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fahad Captionit</title>
+    <meta name="description" content="Local-first video captioning studio for spoken Urdu and Punjabi clips with RTL Nastaliq typography, 5 Hz blinking emojis, retro VHS/CRT styling, and one-click caption styles." />
+    <meta property="og:title" content="Fahad Captionit" />
+    <meta property="og:description" content="Local-first video captioning studio for spoken Urdu and Punjabi clips with RTL Nastaliq typography, 5 Hz blinking emojis, retro VHS/CRT styling, and one-click caption styles." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f3f5f9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Fahad Captionit" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      html, body {
+        background-color: #f3f5f9;
+        color: #0f172a;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+      html.dark, html.dark body {
+        background-color: #0b0f17;
+        color: #f8fafc;
+      }
+      .ucs-preloader {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #f3f5f9;
+        color: #0f172a;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      html.dark .ucs-preloader {
+        background-color: #0b0f17;
+        color: #f8fafc;
+      }
+      .ucs-preloader-spinner {
+        width: 44px;
+        height: 44px;
+        border: 3px solid #e2e8f0;
+        border-top-color: #f59e0b;
+        border-radius: 50%;
+        animation: ucs-spin 0.8s linear infinite;
+      }
+      html.dark .ucs-preloader-spinner {
+        border-color: #1e293b;
+        border-top-color: #fbbf24;
+      }
+      .ucs-preloader-subtitle {
+        margin-top: 4px;
+        font-size: 13px;
+        color: #64748b;
+      }
+      html.dark .ucs-preloader-subtitle {
+        color: #94a3b8;
+      }
+      @keyframes ucs-spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+    <script>
+      // Match saved theme preference before first paint so pre-loader, splash, and studio align
+      (function () {
+        try {
+          if (window.localStorage.getItem('ucs.theme.v1') === 'dark') {
+            var root = document.documentElement;
+            root.classList.add('dark');
+            root.style.backgroundColor = '#0b0f17';
+            root.style.colorScheme = 'dark';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0b0f17');
+          }
+        } catch (e) {}
+      })();
+      // Clear stale service worker or chunk caches if an asset fails to load
+      window.addEventListener('error', function(e) {
+        if (e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK')) {
+          console.warn('Asset loading error detected:', e.target.src || e.target.href);
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+              for (var reg of regs) reg.unregister();
+            });
+          }
+          if ('caches' in window) {
+            caches.keys().then(function(names) {
+              for (var name of names) caches.delete(name);
+            });
+          }
+        }
+      }, true);
+    </script>
+  </head>
+  <body class="bg-app text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+    <div id="root">
+      <div class="ucs-preloader">
+        <div class="ucs-preloader-spinner"></div>
+        <p style="margin-top: 16px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em;">Fahad Captionit</p>
+        <p class="ucs-preloader-subtitle">Getting your studio ready…</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

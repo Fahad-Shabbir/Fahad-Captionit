@@ -1,0 +1,39 @@
+{
+  "appId": "com.urdustudio.desktop",
+  "productName": "Fahad Captionit",
+  "asar": false,
+  "npmRebuild": false,
+  "electronLanguages": [
+    "en-US"
+  ],
+  "directories": {
+    "output": "dist-desktop"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-server/**/*",
+    "public/**/*",
+    "scripts/whisper_words.py",
+    "scripts/whisper_model_setup.py",
+    "scripts/mms_align.py",
+    "scripts/mms_align_setup.py",
+    "electron-main.cjs",
+    "package.json",
+    "!node_modules/**/*",
+    "!dist/quran/**/*"
+  ],
+  "win": {
+    "target": [
+      "nsis"
+    ],
+    "icon": "public/pwa-512x512.png"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Fahad Captionit",
+    "uninstallDisplayName": "Fahad Captionit"
+  }
+}
