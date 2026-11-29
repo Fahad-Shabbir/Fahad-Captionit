@@ -82,7 +82,7 @@ For a GitHub Release, tag the commit that produced the installer and attach its 
 
 ## License and bundled assets
 
-This repository declares no open-source license. Bundled third-party assets keep their own terms:
+The application's source code is released under the [MIT License](LICENSE). That license does not cover bundled third-party files, including other fonts and models, which keep their own terms. Check these in particular:
 
 | Asset | Terms |
 | --- | --- |
